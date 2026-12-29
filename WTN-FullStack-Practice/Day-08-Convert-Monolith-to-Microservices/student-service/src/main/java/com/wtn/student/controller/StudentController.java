@@ -2,6 +2,7 @@ package com.wtn.student.controller;
 
 import com.wtn.student.Student;
 import com.wtn.student.service.StudentService;
+import com.wtn.student.service.CourseClientService;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
@@ -10,9 +11,11 @@ import java.util.List;
 public class StudentController {
 
     private final StudentService service;
+    private final CourseClientService courseClient;
 
-    public StudentController(StudentService service) {
+    public StudentController(StudentService service, CourseClientService courseClient) {
         this.service = service;
+        this.courseClient = courseClient;
     }
 
     @PostMapping
@@ -39,5 +42,15 @@ public class StudentController {
     public String delete(@PathVariable Long id) {
         service.delete(id);
         return "Student deleted successfully";
+    }
+
+    @GetMapping("/courses")
+    public String getCourses() {
+        return courseClient.getCourses();
+    }
+
+    @GetMapping("/circuit-breaker-state")
+    public String getCircuitBreakerState() {
+        return courseClient.getCircuitBreakerState();
     }
 }
