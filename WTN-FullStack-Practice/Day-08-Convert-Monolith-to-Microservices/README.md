@@ -16,8 +16,8 @@ Convert a monolithic application into three independent Spring Boot microservice
 | Service | Port | Database |
 |---|---|---|
 | Student Service | 8081 | studentdb |
-| Course Service | 8082 | coursedb |
-| Marks Service | 8083 | marksdb |
+| Course Service | 8088 | coursedb |
+| Marks Service | 8089 | marksdb |
 
 ## Features
 - Independent Spring Boot applications
@@ -27,8 +27,9 @@ Convert a monolithic application into three independent Spring Boot microservice
 
 ## API Endpoints
 - Student: http://localhost:8081/students
-- Course: http://localhost:8082/courses
-- Marks: http://localhost:8083/marks
+- Course: http://localhost:8088/courses
+- Marks: http://localhost:8089/marks
 
 ## Learning Outcome
 Learned to convert a monolithic application into independent microservices.
+
