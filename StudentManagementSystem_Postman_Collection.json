@@ -1,0 +1,82 @@
+﻿{
+  "info": {
+    "name": "Student Management System API",
+    "description": "Postman collection for Student Management System microservices",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8090" },
+    { "key": "token", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"Test Student\",\"email\":\"test@example.com\",\"password\":\"Test@123\"}"
+            },
+            "url": "{{baseUrl}}/auth/register"
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\":\"test@example.com\",\"password\":\"Test@123\"}"
+            },
+            "url": "{{baseUrl}}/auth/login"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Students",
+      "item": [
+        { "name": "Get All Students", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/students" } },
+        { "name": "Get Student By ID", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/students/1" } },
+        { "name": "Create Student", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{token}}" }], "body": { "mode": "raw", "raw": "{\"studentName\":\"Test Student\",\"email\":\"test@example.com\",\"department\":\"ECE\",\"marks\":85}" }, "url": "{{baseUrl}}/students" } },
+        { "name": "Update Student", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{token}}" }], "body": { "mode": "raw", "raw": "{\"studentName\":\"Updated Student\",\"email\":\"test@example.com\",\"department\":\"ECE\",\"marks\":90}" }, "url": "{{baseUrl}}/students/1" } },
+        { "name": "Delete Student", "request": { "method": "DELETE", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/students/1" } }
+      ]
+    },
+    {
+      "name": "Courses",
+      "item": [
+        { "name": "Get All Courses", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/courses" } },
+        { "name": "Get Course By ID", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/courses/1" } },
+        { "name": "Enroll In Course", "request": { "method": "POST", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/courses/enrollments/1" } },
+        { "name": "My Enrollments", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/courses/enrollments/my" } }
+      ]
+    },
+    {
+      "name": "Faculty",
+      "item": [
+        { "name": "Get All Faculty", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/faculties" } }
+      ]
+    },
+    {
+      "name": "Attendance",
+      "item": [
+        { "name": "Get All Attendance", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/attendance" } },
+        { "name": "Get Attendance Percentage", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/attendance/percentage/1" } }
+      ]
+    },
+    {
+      "name": "Results",
+      "item": [
+        { "name": "Get All Results", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/results" } },
+        { "name": "Get Student Results", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/results/student/1" } },
+        { "name": "Get Student Report", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/results/report/1" } }
+      ]
+    }
+  ]
+}
