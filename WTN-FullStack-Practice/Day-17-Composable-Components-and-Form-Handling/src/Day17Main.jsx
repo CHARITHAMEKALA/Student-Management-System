@@ -1,9 +1,10 @@
 import React from "react";
 import { createRoot } from "react-dom/client";
-import ReactPractice from "./components/ReactPractice";
+import Day17Practice from "./Day17Practice";
 
 createRoot(document.getElementById("root")).render(
   <React.StrictMode>
-    <ReactPractice />
+    <Day17Practice />
   </React.StrictMode>
 );
+

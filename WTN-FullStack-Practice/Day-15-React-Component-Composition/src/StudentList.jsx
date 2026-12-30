@@ -1,4 +1,4 @@
-import StudentCard from "./StudentCard";
+import StudentCard from "../../Day-14-React-Components-and-Props/src/StudentCard";
 
 function StudentList() {
   const students = [
