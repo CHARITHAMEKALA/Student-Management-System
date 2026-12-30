@@ -1,0 +1,25 @@
+<div class="page">
+  <h2>Students from REST API</h2>
+
+  <p class="total">
+    Total Students: {{ students.length }}
+  </p>
+
+  <p *ngIf="loading">Loading students...</p>
+
+  <p *ngIf="errorMessage" class="error">
+    {{ errorMessage }}
+  </p>
+
+  <div class="student-list" *ngIf="!loading && !errorMessage">
+    <div class="student-card" *ngFor="let student of students">
+      <h3>{{ student.name }}</h3>
+
+      <p><strong>ID:</strong> {{ student.id }}</p>
+
+      <p><strong>Email:</strong> {{ student.email }}</p>
+
+      <p><strong>Company:</strong> {{ student.company.name }}</p>
+    </div>
+  </div>
+</div>
