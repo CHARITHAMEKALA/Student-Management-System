@@ -9,6 +9,10 @@ function UseRefExample() {
     setMessage("Input field focused successfully!");
   };
 
+  const handleRead = () => {
+    setMessage("Entered Value: " + inputRef.current.value);
+  };
+
   const handleClear = () => {
     inputRef.current.value = "";
     setMessage("Input field cleared!");
@@ -26,13 +30,9 @@ function UseRefExample() {
 
       <br /><br />
 
-      <button onClick={handleFocus}>
-        Focus Input
-      </button>
-
-      <button onClick={handleClear}>
-        Clear Input
-      </button>
+      <button onClick={handleFocus}>Focus Input</button>
+      <button onClick={handleRead}>Read Value</button>
+      <button onClick={handleClear}>Clear Input</button>
 
       <p>{message}</p>
     </div>

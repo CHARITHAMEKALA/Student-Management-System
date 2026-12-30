@@ -8,6 +8,7 @@ import Counter from "./Counter";
 import MarksCalculator from "./MarksCalculator";
 import StudentSearch from "./StudentSearch";
 import EventHandling from "./EventHandling";
+import ClassLifecycleExample from "./ClassLifecycleExample";
 
 function ReactPractice() {
   const [showComponent, setShowComponent] = useState(true);
@@ -37,6 +38,7 @@ function ReactPractice() {
       <MarksCalculator />
       <StudentSearch />
       <EventHandling />
+      <ClassLifecycleExample />
       <UseEffectExample />
 
       <h2>Component Mount and Unmount</h2>
