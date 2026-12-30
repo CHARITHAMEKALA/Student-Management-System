@@ -1,0 +1,18 @@
+<div class="container">
+  <h2>Student Management</h2>
+
+  <h3>Student List</h3>
+
+  @for (student of students; track student.id) {
+    <app-student-card
+      [studentName]="student.name"
+      [department]="student.department"
+      [marks]="student.marks"
+      (studentSelected)="onStudentSelected($event)">
+    </app-student-card>
+  }
+
+  @if (selectedStudent) {
+    <h3>Selected Student: {{ selectedStudent }}</h3>
+  }
+</div>
