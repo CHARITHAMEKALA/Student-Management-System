@@ -1,0 +1,45 @@
+<div class="form-container">
+  <h2>Reactive Student Form</h2>
+
+  <form [formGroup]="studentForm" (ngSubmit)="onSubmit()">
+
+    <label>Student Name</label>
+    <input type="text" formControlName="name">
+
+    <small *ngIf="studentForm.get('name')?.touched && studentForm.get('name')?.invalid">
+      Name is required and must contain at least 3 characters.
+    </small>
+
+    <label>Email</label>
+    <input type="email" formControlName="email">
+
+    <small *ngIf="studentForm.get('email')?.touched && studentForm.get('email')?.invalid">
+      Enter a valid email address.
+    </small>
+
+    <label>Department</label>
+    <select formControlName="department">
+      <option value="">Select Department</option>
+      <option value="ECE">ECE</option>
+      <option value="CSE">CSE</option>
+      <option value="IT">IT</option>
+      <option value="EEE">EEE</option>
+    </select>
+
+    <label>Marks</label>
+    <input type="number" formControlName="marks">
+
+    <small *ngIf="studentForm.get('marks')?.touched && studentForm.get('marks')?.invalid">
+      Marks must be between 0 and 100.
+    </small>
+
+    <button type="submit" [disabled]="studentForm.invalid">
+      Submit
+    </button>
+
+  </form>
+
+  <p class="success" *ngIf="submitted">
+    Reactive form submitted successfully!
+  </p>
+</div>
