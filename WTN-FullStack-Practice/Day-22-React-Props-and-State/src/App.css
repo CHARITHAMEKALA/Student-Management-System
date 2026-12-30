@@ -1,0 +1,38 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f1f5f9;
+}
+
+.app {
+  text-align: center;
+  padding: 30px;
+}
+
+h1 {
+  color: #1e3a8a;
+}
+
+.student-card {
+  background: white;
+  width: 320px;
+  margin: 20px auto;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 3px 10px #00000020;
+  text-align: left;
+}
+
+.student-card h2 {
+  color: #2563eb;
+  text-align: center;
+}
+
+.student-card p {
+  font-size: 16px;
+  color: #333;
+}
