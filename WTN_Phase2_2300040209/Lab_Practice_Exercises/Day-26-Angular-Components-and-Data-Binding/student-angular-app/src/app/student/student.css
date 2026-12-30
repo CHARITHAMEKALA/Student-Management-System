@@ -1,0 +1,85 @@
+.container {
+  max-width: 1000px;
+  margin: 30px auto;
+  padding: 25px;
+  font-family: Arial, sans-serif;
+  background: #f5f7fb;
+  border-radius: 12px;
+}
+
+h1 {
+  text-align: center;
+  color: #263b80;
+}
+
+h2 {
+  color: #34495e;
+  margin-top: 30px;
+}
+
+.date {
+  text-align: center;
+  color: #666;
+}
+
+.filters {
+  display: flex;
+  gap: 15px;
+  margin: 25px 0;
+}
+
+input, select {
+  flex: 1;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 15px;
+}
+
+.student-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+}
+
+.student-card {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 3px 10px #00000015;
+}
+
+.student-card h3 {
+  color: #263b80;
+}
+
+.active {
+  background-color: #f0fff4;
+}
+
+.inactive {
+  background-color: #fff5f5;
+}
+
+.status {
+  font-weight: bold;
+}
+
+.active-text {
+  color: green;
+}
+
+.inactive-text {
+  color: red;
+}
+
+.empty {
+  color: red;
+  font-weight: bold;
+}
+
+@media (max-width: 600px) {
+  .filters {
+    flex-direction: column;
+  }
+}

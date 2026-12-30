@@ -1,0 +1,65 @@
+<div class="container">
+  <h1>Angular Directives and Pipes</h1>
+  <p class="date">Today: {{ currentDate | date:'fullDate' }}</p>
+
+  <div class="filters">
+    <input
+      type="text"
+      placeholder="Search student..."
+      [(ngModel)]="searchText"
+    />
+
+    <select [(ngModel)]="selectedDepartment">
+      <option value="All">All Departments</option>
+      <option value="ECE">ECE</option>
+      <option value="CSE">CSE</option>
+      <option value="EEE">EEE</option>
+    </select>
+  </div>
+
+  <h2>Student List</h2>
+
+  <div class="student-grid">
+    @for (student of filteredStudents; track student.id) {
+      <div class="student-card"
+           [ngClass]="student.active ? 'active' : 'inactive'"
+           [ngStyle]="{'border-left': student.marks >= 90 ? '5px solid green' : '5px solid orange'}">
+
+        <h3>{{ student.name | uppercase }}</h3>
+        <p>Department: {{ student.department | lowercase }}</p>
+        <p>Marks: {{ student.marks | number:'1.0-2' }}</p>
+        <p>Fee: {{ student.fee | currency:'INR':'symbol':'1.0-0' }}</p>
+
+        <p>Status:
+          <strong>{{ getStatus(student.marks) }}</strong>
+        </p>
+
+        @if (student.active) {
+          <span class="status active-text">Active</span>
+        } @else {
+          <span class="status inactive-text">Inactive</span>
+        }
+      </div>
+    } @empty {
+      <p class="empty">No students found!</p>
+    }
+  </div>
+
+  <h2>Switch Directive Example</h2>
+  @switch (selectedDepartment) {
+    @case ('ECE') {
+      <p>Electronics and Communication Department</p>
+    }
+    @case ('CSE') {
+      <p>Computer Science Department</p>
+    }
+    @case ('EEE') {
+      <p>Electrical and Electronics Department</p>
+    }
+    @default {
+      <p>Showing all departments</p>
+    }
+  }
+
+  <h2>Student Count: {{ filteredStudents.length }}</h2>
+</div>

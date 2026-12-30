@@ -1,0 +1,23 @@
+
+<header>
+  <h1>Student Management System</h1>
+
+  <nav>
+    <a routerLink="/" routerLinkActive="active"
+       [routerLinkActiveOptions]="{ exact: true }">Home</a>
+
+    <a routerLink="/about" routerLinkActive="active">About</a>
+
+    <a routerLink="/students" routerLinkActive="active">Students</a>
+
+    <a routerLink="/api-students" routerLinkActive="active">API Students</a>
+
+    <a routerLink="/template-form" routerLinkActive="active">Template Form</a>
+
+    <a routerLink="/reactive-form" routerLinkActive="active">Reactive Form</a>
+  </nav>
+</header>
+
+<main>
+  <router-outlet></router-outlet>
+</main>
